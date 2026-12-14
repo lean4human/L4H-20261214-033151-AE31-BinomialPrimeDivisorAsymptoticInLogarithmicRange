@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若二项式系数等于一，有限集合为空而基数为零，符合正整数一没有素因子的定义。",
+      "clause": "distinct-prime-divisors",
+      "conclusion": "被比较的量正是原文 ν 所记的不同素因子个数，与双语题面采用的符号 ω 对应。",
+      "definitions": "Nat.choose 给出二项式系数，Nat.primeFactors 给出不同素因子的有限集合，card 只计每个素数一次。",
+      "dependencies": "固定上游 685.lean 第 88–89 行给出 primeFactors.card 与算术函数 ω 的等式，目标本身只导入 Mathlib。",
+      "hypotheses": "对充分大的 n，正的 ε 使 k ≤ n^(1−ε) < n，因此二项式系数是正整数，适用题面给出的定义域。",
+      "nonvacuity": "充分大的 n 和符合下界的 k 有 1 ≤ k < n，这些二项式系数大于一并具有素因子。",
+      "quantifiers": "对量词范围内的每一对自然数 n、k 计算一次该基数，再将计数转成实数参与相对误差比较。",
+      "scope_and_credit": "Acta 印本第 71 页定义 ν 为不同素因子的个数。第 77 页所用的是该计数，同篇用于重数的 Ω 是另一算术函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使 k 或 n 本身为素数也排除该端点。固定文件用 k 等于二、n 等于五只剩三作为例子。",
+      "clause": "prime-reciprocal-sum",
+      "conclusion": "用于主项的实值函数逐项等于双语题面的 S，乘以转为实数的 k 即得原式的比较量。",
+      "definitions": "Finset.Ioo 取开区间，Nat.Prime 筛出素数，实数 1 除以素数的实数强制转换后再取有限和。",
+      "dependencies": "固定上游 685.lean 第 36–38 行定义相同的区间素数倒数和，第 40–44 行给出严格端点的示例。",
+      "hypotheses": "素性筛选保证每个读取到的 p 至少为二，所以倒数均为正实数，有限和允许为空。",
+      "nonvacuity": "充分大的合格 n、k 满足 k > 1 且 2k ≤ n。伯特兰公设在 k 与 2k 之间给出素数，故主项最终为正。",
+      "quantifiers": "求和依赖固定的当前 n 和 k，素数指标 p 在两者之间的自然数开区间内逐个枚举。",
+      "scope_and_credit": "Acta 印本第 77 页 conjecture 的公式本身印为 k < p < n，Bloom 第 685 题正文与固定 Lean 保留两端的严格性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε 等于或大于一时，最终幂次上界至多为一，而正次对数幂大于一，故这些取值下合格 k 的集合为空。",
+      "clause": "single-positive-exponent",
+      "conclusion": "同一个对数指数若能用于所有固定正 ε，命题在该项量词要求上即取肯定方向。",
+      "definitions": "实数 c 是自然对数的指数，ε 是上界指数的留量，δ 只控制相对误差容许值。",
+      "dependencies": "固定上游 Erdos685.erdos_685.parts.ii 第 70–74 行把正实数 c 放在所有正 ε 和误差容许值之前。",
+      "hypotheses": "正性分别约束 c、ε 和 δ，固定上游第二问保留整个正实数 ε 的量词范围。",
+      "nonvacuity": "每个固定的零到一之间的 ε 都留下正幂上界，任何固定 c 的对数幂最终低于它，故存在充分大的合格样本。",
+      "quantifiers": "存在一个正实数 c 后，才任取正实数 ε 和 δ，因此各 ε、δ 必须共享同一个 c。",
+      "scope_and_credit": "Erdős 末句保留未指定的 c。固定 Formal Conjectures 第二问把它精确为单个正实数，并明确借用首问的 ε。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 k 若恰好落在任一允许端点，仍须满足误差估计。增加 N 可避开 n 等于零或一时对数值的特殊情形。",
+      "clause": "logarithmic-range",
+      "conclusion": "只有两条边界不等式同时成立时，才要求该对 n、k 满足相对误差估计。",
+      "definitions": "Real.log 是自然对数。自然数 n 和 k 转为实数比较，两项幂采用实数指数。",
+      "dependencies": "原刊末句给出非严格对数下界。Bloom 首问给出非严格幂次上界，固定上游第 65、67、72 行将上界沿用于第二问。",
+      "hypotheses": "下界是自然对数的 c 次幂，上界是 n 的一减 ε 次幂。两端都包含等号，Lean 以两个前件守住范围。",
+      "nonvacuity": "给定 c 大于零和零到一之间的 ε，正幂 n^(1−ε) 与对数幂之差趋于无穷，故对数幂的上取整最终合格。",
+      "quantifiers": "先固定 c 和 ε，再对每个充分大的自然数 n 检查范围内的全部自然数 k。",
+      "scope_and_credit": "任意固定正幂最终超过任意固定对数幂，故该问的肯定结论推出此前的幂次下界首问。幂次范围内的正例只覆盖较窄范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 恰等于 N 时也在范围内。有限个小 n 可以通过增大 N 略去，对极限断言没有影响。",
+      "clause": "uniform-tail",
+      "conclusion": "同一阈值控制全部合格 k 的相对误差，逐个针对 k 另选阈值只会得到较弱的逐点控制。",
+      "definitions": "自然数的 atTop 最终性质等价于存在一个自然数下阈值，性质对该阈值及之后的全部自然数成立。",
+      "dependencies": "固定上游第 71 行写的是自然数上的 eventually atTop。冻结目标将其展开成存在 N 和随后全称量化的 n。",
+      "hypotheses": "容许误差 δ 必须为正，比较只从 n ≥ N 开始，并且每个 n 都沿用给定的上下界筛选 k。",
+      "nonvacuity": "对任意阈值 N，都有任意大的自然数 n。在零到一之间的固定 ε 下，每个足够大的 n 都有合格 k。",
+      "quantifiers": "在 c、ε 和 δ 给定之后选择 N。n 与 k 在 N 之后全称量化，故阈值对各 n 和 k 共用。",
+      "scope_and_credit": "原刊写作小 o 公式，固定 Formal Conjectures 在第二问第 67 行明确误差对 k 一致，冻结稿两种语言都展开了这一要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "主项为零时不等式要求计数为零，无需表达除零。等于容许误差仍满足目标，违例必须严格大于容许误差。",
+      "clause": "relative-error",
+      "conclusion": "证明 P 给出某个共享的正指数。证明 ¬P 须对每个正 c 给出正 ε 和正 δ，使任意 N 后都还有合格 n、k 严格超过误差界。",
+      "definitions": "绝对值取计数与主项之间的差，右边是 δ 乘上同一个主项 kS。该写法保留了双语渐近式的相对尺度。",
+      "dependencies": "固定上游 685.lean 第 73–74 行使用同一绝对误差式。Mathlib 提供实数运算、有限和与素因子集合。",
+      "hypotheses": "绝对误差以非负主项度量。最后两个范围前件都满足时，才要求相对误差界。",
+      "nonvacuity": "在非空的最终范围，2k ≤ n 且伯特兰公设保证 S 为正，此时除以主项就得到绝对相对误差至多 δ。",
+      "quantifiers": "对每个正的容许误差 δ 取得共同阈值之后，误差不等式必须对其后的每个合格 n、k 同时成立。",
+      "scope_and_credit": "固定声明的证明体是 sorry。原刊式 (9) 的对数下界、近 n 幂次范围的另一渐近式及论坛较高幂次区间的观察均有各自适用条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01b2fa223bcceb19f91d43404ffa08f9df61a188e7e97028b11852700e3c7925",
+  "repository": "lean4human/L4H-20261214-033151-AE31-BinomialPrimeDivisorAsymptoticInLogarithmicRange",
+  "reviewer_operation": "site-review-E5pyKVg01ekXXj0Mfc_cpJCroJYo1kTeGmolO8XQCnw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印本第 71 页定义 ν 为不同素因子的个数。第 77 页第 2 节末公式的素数指标为 k < p < n，末句先提 k > n^ε，再用 perhaps 追问非严格下界 k ≥ (log n)^c。印本末句未给出 c 的数值、幂次上界或完整的一致量词。Bloom 第 685 题正文把上界写在首问，固定 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 第 61–75 行将其沿用，并把对数下界作为第二问。本站登记的是这个有明确出处的范围。\n\n固定声明 Erdos685.erdos_685.parts.ii 的相对误差、实指数和量词次序均对应冻结目标。证明这一闭合命题回答肯定方向。否证要求对每个正 c 找到固定的正 ε 和正 δ，以及越过任意 N 的合格违例。由于 n 的任意固定正幂最终超过对数的固定正幂，第二问若证成即推出首问。只证幂次首问仍缺对数幂至小正幂之间的范围。\n\n管理记录的作者、年份、印本页及 PDF 页、双语题名、研究论文来源、数论和素数主题、Erdős 专题均匹配。原刊把第二问写为进一步追问，该版本没有回答它，故 form 和 targetRegistration.kind 均采用 open-question。六条引文分别定位 Acta 原刊、Bloom 题面、固定 Lean、固定数据库开放记录、论坛观察与 Younis 定理。数据库提交 5dff8c23b6c0f6ad2c420b006cdb1e38d4708533 第 12930–12939 行记录整题为 open。2025 年 8 月 31 日是状态字段的更新日期，2026 年 12 月 14 日是查阅该快照的日期。\n\n固定 Lean 文件头为 Apache License 2.0，第 75 行为 sorry。第 82–102 行只证明对数比值的下界，原刊式 (9) 附近的渐近等号也对应另一主项和范围。论坛第 5206 帖报告 n^(17/30+η) ≤ k ≤ n^(1−η) 的较高幂次子区间，其中 η 是该帖的固定范围参数。Younis 的 arXiv:2409.05761v1，PDF 第 2 页定理 1.1 估计光滑数，要求固定 θ > 17/30 和 h ≥ x^θ。用 x = n−k、h = k、y = k 可解释论坛观察的较高幂次限制。只达到对数幂的区间长度不满足该项假设。核对的材料中没有覆盖冻结范围的完整外部证明或反例，管理记录无 prior-solution 或 written-proof 标注。\n\n冻结稿和 Target.lean 与固定 Git 对象文本逐字相符，Target.lean 的 SHA-256 与审核坐标相符。同版管理内容与冻结稿的双语题面和假设一致。KaTeX 0.19.1 对两个语言各 22 个公式均严格渲染成功。源审核证据支持本版准入请求，正式准入仍须同一题仓 PR、固定候选及同一运行和尝试次数的必需检查与准入产物。站内 proved 或 disproved 则需要同一冻结目标相应方向的正式证明回执。",
+  "source_digest": "e84211e24a75df5032d8c25cf73f367d6cc90f885c56df5a03b132d9dd724a88",
+  "target_id": "proposition"
+}

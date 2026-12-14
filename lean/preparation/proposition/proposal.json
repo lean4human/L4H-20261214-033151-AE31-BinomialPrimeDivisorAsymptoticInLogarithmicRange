@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "对正整数 $m$，记 $\\omega(m)$ 为其不同素因子的个数。",
+      "id": "distinct-prime-divisors",
+      "lean_fragment": "((n.choose k).primeFactors.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k,n)=\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac1p.",
+      "id": "prime-reciprocal-sum",
+      "lean_fragment": "(let primeRecipSum : ℕ → ℕ → ℝ := fun k n =>\n    Finset.sum ((Finset.Ioo k n).filter Nat.Prime) (fun p : ℕ => (1 : ℝ) / (p : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $c>0$ such that, for every fixed $\\varepsilon>0$, the following asymptotic formula holds as $n\\to\\infty$, uniformly over all natural numbers $k$ in the stated range?",
+      "id": "single-positive-exponent",
+      "lean_fragment": "∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ δ > (0 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $\\log$ 为自然对数。对每个 $\\varepsilon>0$ 都取同一个 $c$，范围为\n\n$$\n(\\log n)^c\\le k\\le n^{1-\\varepsilon}.\n$$",
+      "id": "logarithmic-range",
+      "lean_fragment": "(Real.log (n : ℝ)) ^ c ≤ (k : ℝ) → (k : ℝ) ≤ (n : ℝ) ^ (1 - ε) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Uniformity means that for every $\\delta>0$ there is a natural number $N$ depending only on $c$, $\\varepsilon$, and $\\delta$, such that for every natural number $n\\ge N$ and every natural number $k$ in this range,",
+      "id": "uniform-tail",
+      "lean_fragment": "∀ δ > (0 : ℝ), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\omega\\!\\left(\\binom{n}{k}\\right)-kS(k,n)\\right|\n\\le \\delta\\,kS(k,n).",
+      "id": "relative-error",
+      "lean_fragment": "      |((n.choose k).primeFactors.card : ℝ) - (k : ℝ) * primeRecipSum k n| ≤\n        δ * ((k : ℝ) * primeRecipSum k n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-02b2366c9e23d40b1c9573c888cc9b883f6f52fe",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the order of the quantifiers and makes the strict endpoints of the prime sum explicit. A verified proof or disproof of this proposition would answer the logarithmic follow-up within the inherited range.",
+      "credit": "Paul Erdős posed the logarithmic extension in his 1979 Acta paper. Thomas F. Bloom’s Erdős Problems records the follow-up and the preceding power range. The Formal Conjectures authors specify the inherited upper bound and uniform relative error.",
+      "motivation": "Erdős asked how far the asymptotic formula for the number of distinct prime divisors of a binomial coefficient extends as its lower index decreases. This follow-up asks whether one fixed power of the logarithm suffices.",
+      "statement": "For a positive integer $m$, let $\\omega(m)$ be the number of its distinct prime divisors. For natural numbers $n$ and $k$, put\n\n$$\nS(k,n)=\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac1p.\n$$\n\nDoes there exist a real constant $c>0$ such that, for every fixed $\\varepsilon>0$, the following asymptotic formula holds as $n\\to\\infty$, uniformly over all natural numbers $k$ in the stated range?\n\n$$\n\\omega\\!\\left(\\binom{n}{k}\\right)=(1+o(1))\\,kS(k,n).\n$$",
+      "title": "Asymptotic Count of Distinct Prime Divisors of Binomial Coefficients (Erdős Problem 685, Logarithmic Range)"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定量词次序和素数求和的开端点。经本站验证的证明或否证将回答沿用该上界的对数范围追问。",
+      "credit": "Paul Erdős 在 1979 年的 Acta 论文中提出对数范围的追问。Thomas F. Bloom 的 Erdős Problems 收录该追问及前一问的幂次范围。Formal Conjectures 作者组明确了沿用的上界和一致相对误差。",
+      "motivation": "Erdős 追问二项式系数不同素因子数的渐近公式能适用到多小的下标。本题检验一个固定的对数幂能否作为下界。",
+      "statement": "对正整数 $m$，记 $\\omega(m)$ 为其不同素因子的个数。对自然数 $n$ 和 $k$，设\n\n$$\nS(k,n)=\\sum_{\\substack{k<p<n\\\\p\\ \\mathrm{prime}}}\\frac1p.\n$$\n\n是否存在一个实常数 $c>0$，使得对每个固定的 $\\varepsilon>0$，当 $n\\to\\infty$ 时，下列渐近公式在指定范围内对所有自然数 $k$ 一致成立？\n\n$$\n\\omega\\!\\left(\\binom{n}{k}\\right)=(1+o(1))\\,kS(k,n).\n$$",
+      "title": "二项式系数不同素因子数的渐近公式（Erdős 第 685 题，对数范围）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-033151-AE31-BinomialPrimeDivisorAsymptoticInLogarithmicRange",
+  "review_scope": {
+    "boundary_cases": "两条 k 界和 n ≥ N 都允许等号，求和的 k、n 两个端点均排除。允许通过增大 N 略过 n 为零或一的情形。ε 至少为一的最终区间为空。",
+    "correspondence": {
+      "conclusion": "对所有合格 n、k，计数减去 kS 的绝对值至多为 δkS，这与双语题面中的一致渐近式具有同一范围。",
+      "correspondence": "源文件的自然数 eventually atTop 展开为 N 后的全称量词，ω 换为相等的有限集基数。逐式核对英文、简体中文和 Lean 后，两种语言与目标的对象、量词和相对误差一致。",
+      "definitions": "中英文用 ω 计不同素因子，用 S 表示开区间内的素数倒数和。Lean 分别使用 Nat.choose 的 primeFactors.card 和 Finset.Ioo 经 Nat.Prime 筛选的实数有限和。",
+      "hypotheses": "同一个正实数 c 对每个正实数 ε。对每个正实数 δ 取得依赖 c、ε、δ 的自然数 N。只在自然数 n ≥ N 且 k 满足两个非严格边界时要求结论。",
+      "reviewer": "site-review-E5pyKVg01ekXXj0Mfc_cpJCroJYo1kTeGmolO8XQCnw",
+      "scope": "原刊末句没有印出幂次上界，也没有展开一致性。冻结范围采用 Bloom 首问的上界和固定 Formal Conjectures 第二问的量词，覆盖第 685 题的对数范围追问。",
+      "source_statement": "Paul Erdős，Some unconventional problems in number theory，Acta 33 (1–2)，1979，印本第 77 页第 2 节末两段。末句追问公式在非严格对数幂下界下是否成立。Erdős Problems 第 685 题末问承接其首问，固定 Lean 第 61–75 行记录该子问的精确形式。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。上游 9bc65daced6ad17f08f3fada894af359ce75c38b 的 685.lean 第 36–38、70–75、88–89 行分别固定倒数和、目标类型及 ω 对应。题仓 CI 负责正式准入与后续证明验收。",
+    "domains": "n、k、N 与素数指标为自然数。ε、δ、c、对数、实幂和误差在实数上表达。充分大的合格 n、k 满足 1 ≤ k < n，因而二项式系数为正。",
+    "nonvacuity": "若零小于 ε 小于一，给定 c 后可对充分大的 n 取对数幂下界的上取整，且 2k ≤ n 对全部合格 k 最终成立。伯特兰公设保证倒数和在该范围最终为正。",
+    "preparer": "site-publication-02b2366c9e23d40b1c9573c888cc9b883f6f52fe",
+    "reviewer": "site-review-E5pyKVg01ekXXj0Mfc_cpJCroJYo1kTeGmolO8XQCnw",
+    "source_sha256": "e84211e24a75df5032d8c25cf73f367d6cc90f885c56df5a03b132d9dd724a88",
+    "target_digest": "100a307f80972fe8aa5f7e5bf2fc4c20f24e02961e100031002cb4fe201e0c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 77, the formula and the logarithmic-threshold question at the end of Section 2 of the Acta paper. Erdős Problems no. 685 and the second Formal Conjectures declaration specify the inherited range.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the logarithmic extension in the 1979 Acta paper. Thomas F. Bloom’s Erdős Problems records the follow-up and its preceding range. The Formal Conjectures authors give the precise uniform formulation.",
+    "revision": "02b2366c9e23d40b1c9573c888cc9b883f6f52fe",
+    "sha256": "e84211e24a75df5032d8c25cf73f367d6cc90f885c56df5a03b132d9dd724a88"
+  },
+  "source_digest": "e84211e24a75df5032d8c25cf73f367d6cc90f885c56df5a03b132d9dd724a88",
+  "sources": {
+    "README.md": {
+      "sha256": "e84211e24a75df5032d8c25cf73f367d6cc90f885c56df5a03b132d9dd724a88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(let primeRecipSum : ℕ → ℕ → ℝ := fun k n =>\n    Finset.sum ((Finset.Ioo k n).filter Nat.Prime) (fun p : ℕ => (1 : ℝ) / (p : ℝ))\n  ∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∀ δ > (0 : ℝ), ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ k : ℕ,\n    (Real.log (n : ℝ)) ^ c ≤ (k : ℝ) → (k : ℝ) ≤ (n : ℝ) ^ (1 - ε) →\n      |((n.choose k).primeFactors.card : ℝ) - (k : ℝ) * primeRecipSum k n| ≤\n        δ * ((k : ℝ) * primeRecipSum k n))\n)\n",
+    "state": "preparing",
+    "target_digest": "100a307f80972fe8aa5f7e5bf2fc4c20f24e02961e100031002cb4fe201e0c46"
+  },
+  "target_id": "proposition"
+}

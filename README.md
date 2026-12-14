@@ -33,6 +33,53 @@ $$
 \le \delta\,kS(k,n).
 $$
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Printed p. 77, the formula and the logarithmic-threshold question at the end of Section 2 of the Acta paper. Erdős Problems no. 685 and the second Formal Conjectures declaration specify the inherited range.
+
+Paul Erdős proposed the logarithmic extension in the 1979 Acta paper. Thomas F. Bloom’s Erdős Problems records the follow-up and its preceding range. The Formal Conjectures authors give the precise uniform formulation.
+
+Previous manuscript commit: `3b4cfefba9ccbd0026a27c4e5279ffa1a205c15f`
+
+## 中文题名
+
+二项式系数不同素因子数的渐近公式（Erdős 第 685 题，对数范围）
+
+## 中文题面
+
+对正整数 $m$，记 $\omega(m)$ 为其不同素因子的个数。对自然数 $n$ 和 $k$，设
+
+$$
+S(k,n)=\sum_{\substack{k<p<n\\p\ \mathrm{prime}}}\frac1p.
+$$
+
+是否存在一个实常数 $c>0$，使得对每个固定的 $\varepsilon>0$，当 $n\to\infty$ 时，下列渐近公式在指定范围内对所有自然数 $k$ 一致成立？
+
+$$
+\omega\!\left(\binom{n}{k}\right)=(1+o(1))\,kS(k,n).
+$$
+
+## 中文假设
+
+记 $\log$ 为自然对数。对每个 $\varepsilon>0$ 都取同一个 $c$，范围为
+
+$$
+(\log n)^c\le k\le n^{1-\varepsilon}.
+$$
+
+一致性是指，对任意 $\delta>0$，存在一个只依赖于 $c$、$\varepsilon$ 和 $\delta$ 的自然数 $N$，使得对每个自然数 $n\ge N$ 和该范围内的每个自然数 $k$，都有
+
+$$
+\left|\omega\!\left(\binom{n}{k}\right)-kS(k,n)\right|
+\le \delta\,kS(k,n).
+$$
+
+## 中文来源说明
+
+Paul Erdős，《数论中的一些非常规问题》，Acta Mathematica Academiae Scientiarum Hungaricae 第 33 卷第 1–2 期，1979 年，第 71–80 页。 见印本第 77 页第 2 节末的公式和末句。Erdős 未指定对数幂的指数。幂次上界见 Erdős Problems 第 685 题首问，固定版 Formal Conjectures 在对数范围的子问中沿用该上界。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
